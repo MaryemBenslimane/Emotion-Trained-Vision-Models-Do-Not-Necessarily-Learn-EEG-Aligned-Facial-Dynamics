@@ -1,0 +1,11 @@
+# RDM computation configuration.
+
+rdms:
+  distance: correlation    # 1 - Pearson correlation
+  n_stimuli: 18
+  n_slides: 15             # temporal frames treated as model-time axis
+
+  output_shape: "(n_layer, n_modeltime, 18, 18)"
+
+  # Minimum activations dimension to include a layer (smaller = too low-rank)
+  min_activation_dim: 4

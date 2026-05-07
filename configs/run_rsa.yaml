@@ -1,0 +1,24 @@
+# RSA pipeline configuration.
+
+rsa:
+  emotions: ["all", "fear", "happy", "neutral"]
+  fdr_alpha: 0.05
+  nc_floor: 0.05       # NC_upper below this flags normalization as unreliable
+
+  inference:
+    n_boot: 10000
+    n_perm: 10000
+    rng_seed: 20260502
+    alpha: 0.05
+
+  cv_delta:
+    n_boot: 10000
+    n_perm: 10000
+    rng_seed: 20260502
+    random_seeds: [42, 7, 13, 29]
+
+  permutation_cluster:
+    n_perm: 5000
+    alpha_cluster_form: 0.05
+    alpha_cluster_correct: 0.05
+    rng_seed: 0

@@ -1,0 +1,12 @@
+# Default configuration — overridden by specific task configs.
+
+defaults:
+  - paths
+
+logging:
+  level: INFO
+  format: "[%(levelname)s] %(message)s"
+
+reproducibility:
+  global_seed: 20260502
+  deterministic: true

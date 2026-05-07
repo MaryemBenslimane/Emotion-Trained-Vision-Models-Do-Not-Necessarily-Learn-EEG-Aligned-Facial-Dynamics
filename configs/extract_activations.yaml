@@ -1,0 +1,47 @@
+# Activation extraction configuration.
+
+extraction:
+  n_stimuli: 18
+  n_slides: 15          # number of temporal frames (slides) per stimulus video
+  image_size: [224, 224]
+  normalize_mean: [0.485, 0.456, 0.406]
+  normalize_std: [0.229, 0.224, 0.225]
+
+  hooks:
+    layer_types:
+      - Conv2d
+      - BatchNorm2d
+      - BatchNorm1d
+      - ReLU
+      - Linear
+      - AdaptiveAvgPool2d
+    flatten_output: true   # each hook captures (B, -1) shaped activations
+
+  models:
+    resnet18_affectnet:
+      checkpoint: models/checkpoints/resnet18_affectnet.pt
+      input_format: static_image    # single frame per stimulus
+
+    vggface_affectnet:
+      checkpoint: models/checkpoints/vggface_affectnet.pt
+      input_format: static_image
+
+    cnn2d_caer:
+      checkpoint: models/checkpoints/cnn2d_caer.pt
+      input_format: video_clip
+      clip_len: 16
+
+    cnn3d_caer:
+      checkpoint: models/checkpoints/cnn3d_caer.pt
+      input_format: video_clip
+      clip_len: 16
+
+    dinov2_temporal:
+      checkpoint: models/checkpoints/dinov2_temporal.pt
+      input_format: video_clip
+      clip_len: 16
+
+    qwen_vl:
+      model_name: Qwen/Qwen2.5-VL-7B-Instruct
+      input_format: video_clip
+      clip_len: 16

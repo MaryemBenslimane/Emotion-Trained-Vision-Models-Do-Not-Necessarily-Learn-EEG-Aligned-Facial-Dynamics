@@ -1,0 +1,61 @@
+# Training configuration for all model families.
+
+training:
+  cnn2d_caer:
+    backbone: resnet18
+    temporal: gru
+    num_classes: 3
+    clip_len: 16
+    resize_hw: [112, 112]
+    batch_size: 16
+    lr: 1.0e-4
+    epochs: 50
+    augment: true
+    focal_gamma: 2.0
+    seed: 42
+
+  cnn3d_caer:
+    num_classes: 3
+    in_channels: 3
+    clip_len: 16
+    resize_hw: [112, 112]
+    batch_size: 8
+    lr: 1.0e-4
+    epochs: 50
+    augment: true
+    focal_gamma: 2.0
+    seed: 42
+
+  resnet18_affectnet:
+    backbone: resnet18
+    num_classes: 8
+    batch_size: 64
+    lr: 1.0e-4
+    epochs: 30
+    seed: 42
+
+  vggface_affectnet:
+    backbone: inception_resnet_v1
+    num_classes: 8
+    batch_size: 32
+    lr: 1.0e-4
+    epochs: 30
+    seed: 42
+
+  dinov2_temporal:
+    backbone: dinov2_vitb14
+    num_classes: 3
+    clip_len: 16
+    batch_size: 8
+    lr: 5.0e-5
+    epochs: 30
+    seed: 42
+
+random_controls:
+  seeds: [42, 7, 13, 29]
+  models:
+    - resnet18_affectnet
+    - vggface_affectnet
+    - cnn2d_caer
+    - cnn3d_caer
+    - dinov2_temporal

@@ -1,0 +1,42 @@
+#
+# All paths are relative to the repository root.
+# Override by setting the environment variable EEG_RSA_DATA_ROOT to an
+# absolute base path; relative entries below will then resolve under it.
+
+paths:
+  data_dir: data
+  eeg_dir: data/eeg
+  eeg_rdm_dir: data/eeg/windowed_rdms
+  video_dir: data/videos
+  hdf5_dir: data/hdf5
+  model_checkpoint_dir: models/checkpoints
+  activation_dir: results/activations
+  model_rdm_dir: results/model_rdms
+  rsa_dir: results/rsa
+  table_dir: results/tables
+  figure_dir: figures
+
+analysis:
+  n_stimuli: 18
+  n_actors: 6
+  n_emotions: 3
+  emotions: ["all", "fear", "happy", "neutral"]
+  emotion_indices:
+    all: null          # np.arange(18) at runtime
+    fear:    [0,3,6,9,12,15]
+    happy:   [1,4,7,10,13,16]
+    neutral: [2,5,8,11,14,17]
+  eeg_window_ms: 50
+  n_eeg_windows: 317
+  n_eeg_rois: 6
+  models:
+    - cnn2d_caer
+    - cnn3d_caer
+    - dinov2_temporal
+    - resnet18_affectnet
+    - vggface_affectnet
+    - qwen_vl
+  random_seeds: [42, 7, 13, 29]
+  n_boot: 10000
+  n_perm: 10000
+  rng_seed: 20260502
